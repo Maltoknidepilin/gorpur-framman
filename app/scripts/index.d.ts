@@ -3,6 +3,11 @@ declare module "korp_config" {
     export = settings
 }
 
+declare module "korp_about" {
+    const content: import("@/components/about-content").AboutContent
+    export = content
+}
+
 declare module "*.svg" {
     const content: any
     export default content

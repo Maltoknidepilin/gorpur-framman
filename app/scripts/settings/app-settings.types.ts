@@ -28,6 +28,8 @@ export type AppSettings = {
     default_within?: Record<string, string>
     description?: string
     download_formats: string[]
+    /** Modes shown in the dropdown unless currently selected. */
+    dropdown_only_modes?: string[]
     enable_frontend_kwic_download?: boolean
     frontpage?: {
         corpus_updates?: boolean

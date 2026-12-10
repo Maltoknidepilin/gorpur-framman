@@ -1,10 +1,10 @@
 import angular, { IController, IScope, ITimeoutService, ui } from "angular"
-import { remove } from "lodash"
 import korpLogo from "../../img/korp.svg"
 import settings from "@/settings"
 import currentMode from "@/mode"
 import { addImgHash, html } from "@/util"
 import { collatorSort } from "@/i18n/util"
+import { getLang } from "@/i18n"
 import "@/services/utils"
 import "@/components/corpus-chooser/corpus-chooser"
 import "@/components/util/radio-list"
@@ -14,6 +14,10 @@ import { StoreService } from "@/services/store"
 import { Labeled } from "@/i18n/types"
 import { Config } from "@/settings/config.types"
 import { AppSettings } from "@/settings/app-settings.types"
+import { splitModeNavigation } from "./mode-navigation"
+import aboutContent from "korp_about"
+import packageInfo from "../../../package.json"
+import { createAboutPageResolver, RenderedAboutPage } from "./about-content"
 
 type HeaderController = IController & {
     citeClick: () => void
@@ -34,6 +38,7 @@ const getLogo = (logoKey: keyof LogoConfig): string => addImgHash(settings["logo
 const korpLogoHtml: string = getLogo("korp") || html`<img src="${korpLogo}" height="300" width="300" />`
 const orgLogoHtml: string = getLogo("organization")
 const chooserRightLogoHtml: string = getLogo("chooser_right")
+const resolveAbout = createAboutPageResolver(aboutContent)
 
 angular.module("korpApp").component("appHeader", {
     template: html`
@@ -164,10 +169,14 @@ angular.module("korpApp").component("appHeader", {
 
             type ModalScope = IScope & {
                 clickX: () => void
+                aboutPage: (language?: string) => RenderedAboutPage
+                korpVersion: string
             }
 
             const modalScope = $rootScope.$new(true) as ModalScope
             modalScope.clickX = () => closeModals()
+            modalScope.aboutPage = (language) => resolveAbout(currentMode, language || getLang())
+            modalScope.korpVersion = packageInfo.version
 
             function showAbout() {
                 // $timeout is used to let localization happen before modal is shown (if loaded with "display=about")
@@ -188,13 +197,14 @@ angular.module("korpApp").component("appHeader", {
                 $ctrl.modes = settings["modes"].filter((item) => !item.labOnly)
             }
 
-            // Split modes into visible and menu
-            $ctrl.visible = $ctrl.modes.slice(0, N_VISIBLE)
-            $ctrl.menu = $ctrl.modes.slice(N_VISIBLE)
-
-            // If current mode is in menu, promote it to visible
-            const modesInMenu = remove($ctrl.menu, (item) => item.mode == currentMode)
-            $ctrl.visible.push(...modesInMenu)
+            const navigation = splitModeNavigation(
+                $ctrl.modes,
+                N_VISIBLE,
+                currentMode,
+                settings.dropdown_only_modes,
+            )
+            $ctrl.visible = navigation.visible
+            $ctrl.menu = navigation.menu
 
             let hasLangChanged = false
             store.watch("lang", () => {

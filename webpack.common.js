@@ -23,6 +23,10 @@ if (process.env.KORP_CONFIG_DIR) {
 }
 
 const configYmlPath = path.resolve(korpConfigDir, "config.yml")
+const configuredAboutPath = path.resolve(korpConfigDir, "about.yml")
+const aboutContentPath = fs.existsSync(configuredAboutPath)
+    ? configuredAboutPath
+    : path.resolve(__dirname, "app/about.yml")
 const modesDir = path.resolve(korpConfigDir, "modes")
 const customDir = path.resolve(korpConfigDir, "custom")
 
@@ -47,6 +51,7 @@ module.exports = {
         alias: {
             jquery: path.resolve(__dirname, "node_modules/jquery/src/jquery"),
             korp_config: path.resolve(korpConfigDir, "config.yml"),
+            korp_about: aboutContentPath,
             custom: path.resolve(korpConfigDir, "custom/"),
             modes: path.resolve(korpConfigDir, "modes/"),
             "@": path.resolve(__dirname, "app/scripts"),

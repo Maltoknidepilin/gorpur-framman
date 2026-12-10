@@ -19,7 +19,7 @@ export function corpusDownloadInfo(
     }
 }
 
-/** Link to the shared parent directory of the corpus folders, using the stable branch. */
+/** Link to the shared parent directory, preserving the corpora's dataset revision. */
 function sharedFolderUrl(urls: (string | undefined)[]): string | undefined {
     const paths: string[][] = []
     for (const value of urls) {
@@ -35,7 +35,6 @@ function sharedFolderUrl(urls: (string | undefined)[]): string | undefined {
             url.origin !== "https://huggingface.co" || url.username || url.password ||
             parts[0] !== "datasets" || parts[3] !== "tree" || parts.length < 6
         ) return undefined
-        parts[4] = "main"
         parts.pop()
         paths.push(parts)
     }
@@ -44,7 +43,7 @@ function sharedFolderUrl(urls: (string | undefined)[]): string | undefined {
     for (const path of paths.slice(1)) {
         while (common.length && !common.every((part, i) => part === path[i])) common.pop()
     }
-    // Never link above the dataset's tree/main directory.
+    // Never link above the dataset's revision directory or combine different revisions.
     return common.length >= 5 ? `https://huggingface.co/${common.join("/")}` : undefined
 }
 

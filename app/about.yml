@@ -1,0 +1,7 @@
+# No mode-specific content when the selected frontend config has no about.yml.
+# The standard About sections are always rendered from the locale files.
+fallback_language: eng
+modes: {}
+fallback:
+  title: ""
+  sections: []

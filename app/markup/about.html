@@ -1,41 +1,21 @@
 <div class="modal-header">
-    <h2>Korp version 9.14.2</h2>
+    <h2 ng-bind="'about_short' | loc:$root.lang"></h2>
     <span ng-click="clickX()" class="close-x">×</span>
 </div>
 
 <div id="about_body" class="modal-body">
-    <h4 ng-bind-html="'about_short' | loc:lang | trust"></h4>
-    <div ng-bind-html="'about_body' | loc:lang | trust"></div>
+    <h4 ng-if="aboutPage($root.lang).title" ng-bind="aboutPage($root.lang).title"></h4>
+    <div ng-repeat="section in aboutPage($root.lang).sections track by $index">
+        <h4 ng-if="section.heading" ng-bind="section.heading"></h4>
+        <div ng-if="section.html" ng-bind-html="section.html | trust"></div>
+    </div>
 
-    <h4 ng-bind-html="'about_MMG_header' | loc:lang | trust"></h4>
-    <div ng-bind-html="'about_MMG' | loc:lang | trust"></div>
+    <h4 ng-bind="'about_short' | loc:$root.lang"></h4>
+    <div ng-bind-html="'about_body' | loc:$root.lang | trust"></div>
 
-    <div ng-bind-html="'about_cite' | loc:lang | trust"></div>
+    <h4 ng-bind="'about_korp_header' | loc:$root.lang"></h4>
+    <div ng-bind-html="'about_korp' | loc:$root.lang | trust"></div>
+    <p><small>Korp version {{korpVersion}}</small></p>
 
-    <div class="pt-4" ng-bind-html="'about_download' | loc:lang | trust"></div>
-
-    <h4 ng-bind-html="'about_korp_header' | loc:lang | trust"></h4>
-    <div ng-bind-html="'about_korp' | loc:lang | trust"></div>
-
-    <h4>{{'about_man' | loc:lang}}</h4>
-    <ul>
-        <li>
-            <a target="_blank" href="https://www.pure.fo/en/persons/iben-nyholm-debess/">Iben Nyholm Debess</a>
-        </li>
-    </ul>
-
-    <h4>{{'about_dev' | loc:lang}}</h4>
-    <ul>
-        <li>
-            <a target="_blank" href="https://www.pure.fo/en/persons/uni-johannesen/">Uni Johannesen</a>
-        </li>
-        <li>Ingmar Berg</li>
-    </ul>
-
-    <h4>{{'about_contributors' | loc:lang}}</h4>
-    <ul>
-        <li>Barbara Scalvini</li>
-        <li>Annika Simonsen</li>
-    </ul>
-
+    <div ng-bind-html="'about_team' | loc:$root.lang | trust"></div>
 </div>
