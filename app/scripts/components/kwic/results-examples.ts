@@ -6,6 +6,8 @@ import "./kwic"
 import { StoreService } from "@/services/store"
 import { ExampleTask } from "@/task/example-task"
 import { WordpicExampleTask } from "@/task/wordpic-example-task"
+import { corpusListing } from "@/corpora/corpus_listing"
+import { boundedPageSize } from "@/kwic/result-limits"
 
 type ResultsExamplesController = IController & {
     isActive: boolean
@@ -94,6 +96,11 @@ angular.module("korpApp").component("resultsExamples", {
             }
 
             function makeRequest(isPaging = false): void {
+                const task = $ctrl.task
+                const ids = "corpusIds" in task ? task.corpusIds
+                    : task.source.split(",").flatMap((source) => source.split(":")[0].split("|"))
+                $scope.hitsPerPage = boundedPageSize($scope.hitsPerPage, corpusListing.pick(ids).corpora)
+
                 // Abort any running request
                 if ($ctrl.loading) $ctrl.task.abort()
 

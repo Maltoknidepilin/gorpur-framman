@@ -46,6 +46,8 @@ export type Corpus = {
     availability_status?: string
     /** Planned Hugging Face corpus folder; available before the archive is uploaded. */
     download_url?: string
+    /** Effective backend cap, including structured reuse restrictions. */
+    max_kwic_rows?: number
     /** Selector-only annual estimate. These weights do not assign dates to texts. */
     timeline_estimate?: {
         weights: Record<string, number>

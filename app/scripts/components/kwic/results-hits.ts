@@ -8,6 +8,8 @@ import "./kwic"
 import "@/services/utils"
 import { html } from "@/util"
 import { StoreService } from "@/services/store"
+import { corpusSelection } from "@/corpora/corpus_listing"
+import { boundedPageSize } from "@/kwic/result-limits"
 
 type ResultsHitsController = IController & {
     isActive: boolean
@@ -126,6 +128,7 @@ angular.module("korpApp").component("resultsHits", {
             }
 
             function makeRequest(isPaging?: boolean) {
+                $scope.hitsPerPage = boundedPageSize(store.hpp, corpusSelection.corpora)
                 // Abort any running request
                 if ($ctrl.loading) $scope.proxy.abort()
 

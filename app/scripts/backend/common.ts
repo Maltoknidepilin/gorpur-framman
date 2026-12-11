@@ -21,6 +21,8 @@ export async function korpRequest<K extends keyof API>(
     // Switch to POST if the URL would be to long
     const { url, request } = selectHttpMethod(settings.korp_backend_url + "/" + endpoint, params)
     request.headers = { ...request.headers, ...auth.getAuthorizationHeader() }
+    // Refresh permissions and page limits after a backend/configuration update.
+    if (endpoint === "corpus_config") request.cache = "no-store"
     if (options.abortSignal) request.signal = options.abortSignal
 
     // Send request

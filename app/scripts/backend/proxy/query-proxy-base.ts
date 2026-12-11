@@ -4,6 +4,7 @@ import { QueryParams, QueryResponse } from "../types/query"
 import ProxyBase from "./proxy-base"
 import { expandCqp } from "@/cqp_parser/cqp"
 import { pageToRange } from "../common"
+import { boundedPageSize } from "@/kwic/result-limits"
 
 export type QueryParamOptions = {
     isPaging?: boolean
@@ -30,7 +31,7 @@ export abstract class QueryProxyBase extends ProxyBase<"query"> {
             ...cl.getContextParams(!!options.isReading),
             ...cl.buildShowParams(),
             query_data: this.queryData,
-            ...pageToRange(options.page || 0, hpp),
+            ...pageToRange(options.page || 0, boundedPageSize(hpp, cl.corpora)),
         }
     }
 

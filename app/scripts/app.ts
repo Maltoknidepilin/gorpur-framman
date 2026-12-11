@@ -31,6 +31,7 @@ import { JQueryExtended } from "@/jquery.types"
 import { LocLangMap } from "@/i18n/types"
 import { getAllCorporaInFolders } from "@/corpora/corpus-chooser"
 import { corpusListing, corpusSelection } from "@/corpora/corpus_listing"
+import { boundedPageSize } from "@/kwic/result-limits"
 
 // Catch unhandled exceptions within Angular, see https://docs.angularjs.org/api/ng/service/$exceptionHandler
 korpApp.factory("$exceptionHandler", [
@@ -252,11 +253,21 @@ korpApp.run([
                 // Corpus selection OK
                 store.corpus = ids
                 corpusSelection.pickFrom(corpusListing, store.corpus)
+                const updatePageSize = () => {
+                    const size = boundedPageSize(store.hpp, corpusSelection.corpora)
+                    if (size !== store.hpp) {
+                        store.hpp = size
+                        store.page = 0
+                    }
+                }
+                updatePageSize()
+                store.watch("hpp", updatePageSize)
 
                 // Sync corpus selection from store to global corpus listing
                 store.watch("corpus", () => {
                     // In parallel mode, the select function may also add hidden corpora.
                     corpusSelection.pickFrom(corpusListing, store.corpus)
+                    updatePageSize()
                 })
             }
         }

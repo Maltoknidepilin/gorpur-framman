@@ -10,3 +10,6 @@ release
 *.pem
 config.yml
 .env
+
+# Local verification; existing upstream tests remain tracked.
+/test/

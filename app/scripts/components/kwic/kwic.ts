@@ -4,6 +4,7 @@ import statemachine from "@/statemachine"
 import settings from "@/settings"
 import { makeDownload } from "@/kwic/kwic_download"
 import { kwicDownloadAllowed } from "@/kwic/download-policy"
+import { allowedPageSizes } from "@/kwic/result-limits"
 import { html } from "@/util"
 import "./kwic-pager"
 import "./kwic-word"
@@ -293,7 +294,11 @@ angular.module("korpApp").component("kwic", {
                 right: "right_context",
                 random: "random_context",
             }
-            $scope.hppOptions = settings["hits_per_page_values"].map(String)
+            const updatePageSizes = () => {
+                $scope.hppOptions = allowedPageSizes(settings.hits_per_page_values, corpusSelection.corpora).map(String)
+            }
+            updatePageSizes()
+            store.watch("corpus", updatePageSizes)
 
             const selectionManager = new SelectionManager()
 

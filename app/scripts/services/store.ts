@@ -5,6 +5,7 @@ import { UtilsService } from "@/services/utils"
 import { getLocData } from "@/i18n/loc-data"
 import { getAllCorporaInFolders } from "@/corpora/corpus-chooser"
 import { HashParams } from "@/urlparams"
+import { boundedPageSize } from "@/kwic/result-limits"
 import { LocationService } from "@/services/types"
 import { Store, StoreBase, StoreService } from "./store.types"
 export * from "./store.types"
@@ -54,7 +55,11 @@ angular.module("korpApp").factory("store", [
             val_in: (str) => (str ? JSON.parse(atob(str)) : {}),
             val_out: (obj: Record<string, string[]>) => btoa(JSON.stringify(obj)),
         })
-        utils.setupHash($rootScope, { key: "hpp", val_in: Number, default: settings["hits_per_page_default"] })
+        utils.setupHash($rootScope, {
+            key: "hpp",
+            val_in: (value) => boundedPageSize(Number(value), rootScopeStore.corpus.map((id) => settings.corpora[id]).filter(Boolean)),
+            default: settings["hits_per_page_default"],
+        })
         utils.setupHash($rootScope, {
             key: "in_order",
             val_in: (x) => x != "false",
