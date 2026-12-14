@@ -6,6 +6,7 @@
     "date_year_range": "Year range",
     "modal_ok": "OK",
     "fail_network": "Error type: Network connection lost while fetching a resource",
+    "fail_rate_limit": "Too many searches are being made at the moment. Please try again shortly.",
     "audio_recording_range": "In recording",
     "download_audio_file": "Download audio file",
 

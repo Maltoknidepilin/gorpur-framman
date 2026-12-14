@@ -6,6 +6,7 @@
     "date_year_range": "Árabil",
     "modal_ok": "Í lagi",
     "fail_network": "Slag av villu: Mist netsamband, tá ið roynt varð at heinta tilfeingi",
+    "fail_rate_limit": "Ov nógvar leitingar verða gjørdar í løtuni. Royn aftur um eina løtu.",
     "audio_recording_range": "Í upptøku",
     "download_audio_file": "Tak ljóðfílu niður",
 

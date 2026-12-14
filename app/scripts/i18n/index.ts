@@ -9,11 +9,11 @@ import localeEng from "../../translations/locale-eng.json"
 import localeSwe from "../../translations/locale-swe.json"
 
 // The startup error dialog can open before translation requests have finished.
-// Read these two fallback strings from the same translation files as the UI.
+// Read these fallback strings from the same translation files as the UI.
 const startupLoc: LangLocMap = Object.fromEntries(
     Object.entries({ fao: localeFao, eng: localeEng, swe: localeSwe }).map(([lang, data]) => [
         lang,
-        { fail_network: data.fail_network, modal_ok: data.modal_ok },
+        { fail_network: data.fail_network, fail_rate_limit: data.fail_rate_limit, modal_ok: data.modal_ok },
     ]),
 )
 

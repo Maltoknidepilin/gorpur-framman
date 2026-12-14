@@ -13,7 +13,13 @@ export function isNetworkError(error: unknown): boolean {
     return /^(NetworkError when attempting to fetch resource\.?|Failed to fetch|Load failed)$/.test(message)
 }
 
+export function isRateLimitError(error: unknown): boolean {
+    const message = error instanceof Error ? error.message : typeof error === "string" ? error : ""
+    return /^(?:KorpBackendError:\s*)?TooManyRequests(?::|$)/.test(message)
+}
+
 export function formatError(error: unknown, lang?: string): string {
+    if (isRateLimitError(error)) return loc("fail_rate_limit", lang)
     return isNetworkError(error) ? loc("fail_network", lang) : String(error)
 }
 
