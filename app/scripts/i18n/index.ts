@@ -6,12 +6,11 @@ import type { LangLocMap, LangString, LocLangMap, LocMap } from "@/i18n/types"
 import { Attribute } from "@/settings/config.types"
 import localeFao from "../../translations/locale-fao.json"
 import localeEng from "../../translations/locale-eng.json"
-import localeSwe from "../../translations/locale-swe.json"
 
 // The startup error dialog can open before translation requests have finished.
-// Read these fallback strings from the same translation files as the UI.
+// Only the site's active Faroese and English interfaces need startup fallbacks.
 const startupLoc: LangLocMap = Object.fromEntries(
-    Object.entries({ fao: localeFao, eng: localeEng, swe: localeSwe }).map(([lang, data]) => [
+    Object.entries({ fao: localeFao, eng: localeEng }).map(([lang, data]) => [
         lang,
         { fail_network: data.fail_network, fail_rate_limit: data.fail_rate_limit, modal_ok: data.modal_ok },
     ]),
